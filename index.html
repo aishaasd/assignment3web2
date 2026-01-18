@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blog App</title>
+</head>
+<body>
+  <h2>Add Blog</h2>
+  <input id="title" placeholder="Title" />
+  <input id="author" placeholder="Author" />
+  <textarea id="body" placeholder="Body"></textarea>
+  <button onclick="addBlog()">Add</button>
+
+  <h2>Blogs</h2>
+  <ul id="blogs"></ul>
+
+<script>
+const API = "http://localhost:3000/blogs";
+
+async function loadBlogs() {
+  const res = await fetch(API);
+  const data = await res.json();
+  document.getElementById("blogs").innerHTML =
+    data.map(b => `<li>${b.title} - ${b.author}</li>`).join("");
+}
+
+async function addBlog() {
+  await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: title.value,
+      body: body.value,
+      author: author.value
+    })
+  });
+  loadBlogs();
+}
+
+loadBlogs();
+</script>
+</body>
+</html>
